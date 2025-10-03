@@ -1,0 +1,175 @@
+#include <iostream>
+#include <time.h>
+
+using namespace std;
+
+int main(){
+    /*Descripción del proyecto
+    El presente proyecto es un juego de un sólo jugador, basado en un concurso de supervivencia en la selva.
+    Contexto del juego
+    Un canal de televisión organiza un programa de supervivencia en la selva con 8 participantes, para evaluar la capacidad de estas personas para sobrevivir en un ambiente salvaje y alejado, durante dos semanas.
+    El concurso consta de 3 etapas:
+    Etapa Nro. 1: Armado de refugio + recolección de alimentos. 7 días.
+
+    El usuario/jugador es uno de estos participantes y debe superar los desafíos, compitiendo con el resto de los participantes.
+    Cada etapa se compone de N movimientos, donde N es la cantidad de días que dura la etapa que está transcurriendo.
+    En cada movimiento, el jugador deberá tomar decisiones sobre:
+    Sitios donde buscar alimentos (etapas 1 y 2).
+    Se mostrarán al menos 3 opciones de sitios por movimiento, de los cuales el jugador elegirá solo 1.
+    Ej.: 1 - Pesca en el río, 2 - Cosecha en zona de arbustos, 3 - Cosecha en zona de árboles.
+    Cada sitio tiene una cantidad desconocida de alimentos, que se revela al elegirlo. Esta cantidad recolectada se acumula al total de kg de alimentos de la etapa correspondiente.
+    La cantidad de alimentos que se encuentra en cada sitio, puede variar entre un día y otro, y los sitios donde se buscó alimentos algún día, pueden volver a generar alimentos (o no) para el
+    día siguiente.
+    Materiales elegidos para construir el refugio (etapa 1).
+    Se mostrarán al menos 3 opciones de materiales por movimiento, de los cuales el jugador podrá elegir 1.
+    Ej: 1 - Ramas de árboles, 2 - Ramas de arbustos, 3 - Barro, 4 - Rocas.
+    Por cada movimiento, cada material tiene la capacidad de cubrir x porcentaje del refugio.
+    Si se alcanza a construir el 100% del refugio antes de los 7 días que dura la etapa 1, en los siguientes movimientos se debe dejar de mostrar estas opciones de materiales y se continúa únicamente con la recolección de alimentos hasta que concluya la etapa.
+    con la recolección de alimentos hasta que concluya la etapa.
+    Pensar y programar la estructura.
+
+    Debe ejecutarse así:
+    - Bienvenido/a al concurso de supervivencia
+    - Juego nuevo
+    - Salir
+
+    Ha comenzado un nuevo juego
+    Tiene 7 dias para recolectar
+    - Recolectar alimentos
+    - Recolectar materiales */
+
+    /*programar las opciones para los kilogramos de alimento aleatorios
+
+    fijarse como validar el 100% del refugio para que una vez alcanzado ese porcentaje no pueda recolectar más materiales (porque no son necesarios)
+
+    calculen el promedio de materiales y de kg de comida obtenidos entre los 7 dias.*/
+
+    srand(time(NULL));
+    int opcion=1;
+    int recoleccion, alimentos, materiales;
+    float kgAlimentos=0, porcRefugio=0;
+    float alimentosRecolectados, materialesRecolectados;
+
+    while(opcion!=0){
+        cout<<"************************************************"<<endl;
+        cout<<"Bienvenidos/as al concurso de supervivencia. "<<endl;
+        cout<<"1- Iniciar juego. "<<endl;
+        cout<<"0- Salir. "<<endl;
+        cout<<"************************************************"<<endl;
+        cin>>opcion;
+
+        if(opcion==1){
+                alimentosRecolectados = 0;
+                porcRefugio = 50;
+                system("cls");
+                cout<<"-----------------"<<endl;
+                cout<<"Ha comenzado un nuevo juego."<<endl;
+                cout<<"Tiene 7 dias para recolectar alimentos y materiales"<<endl;
+                cout<<"-----------------"<<endl;
+                for (int i=1; i<8; i++){
+                    cout<<"Es el dia: "<<i<<endl;
+                    if(porcRefugio < 100){
+                        cout<<"1- Recolectar alimentos"<<endl;
+                        cout<<"2- Recolectar materiales"<<endl;
+                    }else{
+                        cout<<"1- Recolectar alimentos"<<endl;
+                        cout<<"Refugio 100% completado"<<endl;
+                    }
+                    cin>>recoleccion;
+                    cout<<"....................."<<endl;
+                    switch (recoleccion)
+                    {
+                    case 1:
+                        cout<<"Eligio recolectar alimentos"<<endl;
+                        cout<<"1- Pesca en el rio "<<endl;
+                        cout<<"2- Cosecha en arbustos"<<endl;
+                        cout<<"3- Cosecha en arboles"<<endl;
+                        cin>>alimentos;
+                        ///INICIO SWITCH ALIMENTOS
+                        switch (alimentos)
+                        {
+                        case 1:
+                            cout<<"Eligio pescar..."<<endl;
+                            kgAlimentos=5+(rand()%25+1);
+                            break;
+                        case 2:
+                             cout<<"Eligio cosechar arbustos..."<<endl;
+                             kgAlimentos=4+(rand()%20+1);
+                            break;
+                        case 3:
+                             cout<<"Eligio cosechar arboles..."<<endl;
+                             kgAlimentos=3+(rand()%15+1);
+                            break;
+                        }
+                        ///FIN SWITCH ALIMENTOS
+                        break;
+                    case 2:
+                        if(porcRefugio < 100){
+                            cout<<"Eligio recolectar materiales"<<endl;
+                            cout<<"1- Ramas de arboles "<<endl;
+                            cout<<"2- Ramas de arbustos"<<endl;
+                            cout<<"3- Barro"<<endl;
+                            cout<<"4- Rocas"<<endl;
+                            cin>>materiales;
+                            ///INICIO SWITCH MATERIALES
+                            switch (materiales)
+                            {
+                            case 1:
+                                cout<<"Ramas de arboles..."<<endl;
+                                materialesRecolectados=5+(rand()%15+1);
+                                break;
+                            case 2:
+                                cout<<"Ramas de arbustos..."<<endl;
+                                materialesRecolectados=4+rand()%20+1;
+                                break;
+                            case 3:
+                                cout<<"Barro..."<<endl;
+                                materialesRecolectados=3+rand()%25+1;
+                                break;
+                            case 4:
+                                cout<<"Rocas..."<<endl;
+                                materialesRecolectados=2+rand()%30+1;
+                                break;
+                           }
+                            ///FIN SWITCH MATERIALES"
+                        }else{
+                            i -= 1;
+                            cout << "Te dije que el refugio ya esta 100% completado, vaya a recolectar alimentos" << endl;
+                        }
+                        break;
+                    }
+                    cout<<"Fin dia "<<i<<endl;
+                    if(recoleccion == 1){
+                        cout<<"Juntaste: "<<kgAlimentos<<" kilos de alimento"<<endl;
+                        alimentosRecolectados += kgAlimentos;
+                        cout<<"Lleva recolectado "<<alimentosRecolectados<<" kilos de alimento"<<endl;
+                    }else if(recoleccion == 2){
+                        cout<<"Juntaste: "<<materialesRecolectados<<" de material"<<endl;
+                        porcRefugio+=materialesRecolectados;
+                        if (porcRefugio >= 100){
+                            cout<<"Lleva construido un 100% de su refugio"<<endl;
+                        }else{
+                            cout<<"Lleva construido un "<<porcRefugio<<"% de su refugio"<<endl;
+                        }
+                    }
+                    system("pause");
+                    system("cls");
+                }
+                cout<<"Se terminaron los 7 dias"<<endl;
+                if(porcRefugio >= 100){
+                    cout<<"Logro construir un 100% de su refugio"<<endl;
+                    cout << "Recolecto en promedio: " << float(100)/7 << " materiales por dia" <<endl;
+                }else{
+                    cout<<"Logro construir un "<<porcRefugio<<"% de su refugio"<<endl;
+                    cout << "Recolecto en promedio: " << porcRefugio/7 << " materiales por dia" <<endl;
+                }
+                cout << "Logro recolectar " << alimentosRecolectados << "kg de alimento" << endl;
+                cout << "Recolecto en promedio: " << alimentosRecolectados/7 << "kg de alimento por dia"<< endl;
+
+
+        }
+    }
+    cout<<"Eligio salir del juego...";
+    return 0;
+}
+
